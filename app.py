@@ -73,7 +73,7 @@ def get_db_connection():
     Both are configured to return rows as dicts so we can use the same code for both
     """
     if USE_POSTGRES:
-        conn = psycopg2.connect(DATABASE_URL, cursor_factory=RealDictCursor)
+        conn = psycopg2.connect(DATABASE_URL, cursor_factory=RealDictCursor, connect_timeout=10)
         return conn
     else:
         conn = sqlite3.connect('chatbot.db')
