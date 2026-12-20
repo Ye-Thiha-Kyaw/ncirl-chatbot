@@ -190,7 +190,7 @@ Your response (JSON array only):"""
     try:
         # Use fast model for quick generation
         response = groq_client.chat.completions.create(
-            model="llama-3.1-8b-instant",  # Fast & cheap
+            model="openai/gpt-oss-20b",  # Fast & cheap
             messages=[
                 {
                     "role": "system",

@@ -459,7 +459,7 @@ Your response (one word only):"""
 
     try:
         response = groq_client.chat.completions.create(
-            model="llama-3.1-8b-instant",  # Fast model for filtering
+            model="openai/gpt-oss-20b",  # Fast model for filtering
             messages=[
                 {
                     "role": "system",
@@ -699,7 +699,7 @@ When answering:
                 # Make the actual API call to Groq (with automatic key rotation if needed)
                 stream = groq_manager.make_request(
                     messages=messages,
-                    model="llama-3.3-70b-versatile",  # The big model, gives better responses
+                    model="openai/gpt-oss-120b",  # The big model, gives better responses
                     temperature=0.7,  # some randomness but not too much
                     max_tokens=1024,  # cap response length
                     stream=True  # stream so we can send chunks as they arrive
